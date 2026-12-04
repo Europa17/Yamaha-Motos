@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de motocicletas Yamaha para registrar, buscar y administrar modelos.">
+  <meta name="author" content="Irving Europa Galeno">
+  <title>Catálogo de Motos Yamaha</title>
+
+  <!-- Hoja de estilos externa -->
+  <link rel="stylesheet" href="CSS/estilos.css">
+
+  <!-- Librería de Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- JavaScript del catálogo -->
+  <script src="JS/funciones.js" defer></script>
+</head>
+
+<body>
+  <main class="contenedor">
+    <header>
+      <div class="encabezado-logo" aria-hidden="true">Y</div>
+      <div>
+        <h1>Catálogo de Motos Yamaha</h1>
+        <p class="subtitulo">
+          Registra, busca y administra tus motocicletas favoritas.
+        </p>
+      </div>
+    </header>
+
+    <!-- Buscador -->
+    <section aria-label="Búsqueda de motocicletas">
+      <label class="etiqueta-buscador" for="buscador">
+        Buscar motocicleta
+      </label>
+
+      <input type="search" id="buscador"
+             placeholder="Buscar moto por nombre..."
+             autocomplete="off">
+    </section>
+
+    <!-- Formulario -->
+    <section aria-labelledby="formulario-titulo">
+
+      <h2 id="formulario-titulo">Agregar motocicleta</h2>
+
+      <form id="formMoto">
+        <input type="hidden" id="idMoto">
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre"
+               placeholder="Ej. Yamaha MT-03"
+               required maxlength="80">
+
+        <label for="descripcion">Descripción:</label>
+        <textarea id="descripcion" name="descripcion"
+                  rows="3"
+                  placeholder="Describe las características de la motocicleta..."
+                  maxlength="500"></textarea>
+
+        <label for="costo">Precio (MXN):</label>
+        <input type="number" id="costo" name="costo"
+               min="0" step="0.01"
+               placeholder="Ej. 95000" required>
+
+        <!-- Enlace de imagen -->
+        <label for="imagen">Enlace de imagen:</label>
+        <input type="url" id="imagen" name="imagen"
+               placeholder="https://ejemplo.com/moto.jpg">
+
+        <!-- Nueva función: Subir fotografía -->
+        <label for="archivoImagen">Subir fotografía:</label>
+        <input type="file" id="archivoImagen"
+               accept="image/jpeg,image/png,image/webp">
+
+        <div class="acciones-formulario">
+          <button type="submit" id="guardarBtn">
+            ▣ Guardar
+          </button>
+
+          <button type="button" id="cancelarBtn"
+                  class="secundario oculto">
+            Cancelar edición
+          </button>
+        </div>
+      </form>
+
+      <p id="mensaje" class="mensaje"
+         role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Catálogo -->
+    <section aria-labelledby="catalogo-titulo">
+      <div class="fila-titulo">
+        <h2 id="catalogo-titulo">
+          Motocicletas registradas
+        </h2>
+
+        <span id="contador" class="contador">0 motos</span>
+      </div>
+
+      <div id="listaMotos" class="lista-motos"></div>
+
+      <p id="sinResultados"
+         class="sin-resultados oculto">
+        No hay motocicletas que coincidan con tu búsqueda.
+      </p>
+    </section>
+
+    <footer>
+      <p>Pagina web • Irving Europa Galeno y Jose Manuel Perez Sanchez • 2026</p>
+
+      <p>
+        Catálogo de motos.
+        Yamaha es Yamaha.
+      </p>
+
+      <a href="https://www.yamaha-motor.com.mx/"
+         target="_blank" rel="noopener noreferrer">
+        Sitio oficial de Yamaha México
+      </a>
+    </footer>
+  </main>
+</body>
+</html>
